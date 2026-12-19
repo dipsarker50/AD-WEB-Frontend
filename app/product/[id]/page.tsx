@@ -11,6 +11,7 @@ export default async function ProductDetailsPage({ params }: { params: Promise<{
   };
 
   const product:ProductInterface = await Product();
+  const productImage = product.imageUrl || '/logo.png';
 
   if(product.discount == undefined){
     product.discount = 0;
@@ -30,7 +31,7 @@ export default async function ProductDetailsPage({ params }: { params: Promise<{
           <div className="space-y-4">
             <div className="relative aspect-square rounded-xl overflow-hidden bg-white">
               <Image
-                src={(process.env.NEXT_PUBLIC_API_URL+"/product/getproductimage/" + (await params).id)}
+                src={productImage}
                 alt={product.name}
                 fill
                 className="object-cover"

@@ -71,7 +71,7 @@ export default function EditProductPage() {
       });
       
       if (product.imageUrl) {
-        setImagePreview(process.env.NEXT_PUBLIC_API_URL + `/product/getproductimage/${productId}`);
+        setImagePreview(product.imageUrl);
       }
       
     } catch (error: any) {

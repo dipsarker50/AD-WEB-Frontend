@@ -10,13 +10,15 @@ export default function ProductCard({
   imageUrl,
   unit = 'per kg'
 }: ProductCardData) {
+  const resolvedImage = imageUrl || '/logo.png';
+
   return (
     <div className={`flex w-full ${cardWidth} flex-col self-center overflow-hidden rounded-lg border-2 border-stone-200 bg-stone-50 shadow-sm hover:shadow-lg transition-shadow`}>
       {/* Image */}
       <Link className="relative mx-[8%] mt-[8%] flex aspect-[4/3] overflow-hidden rounded-xl bg-white" href={`/product/${id}`}>
         <img 
           className="h-full w-full object-cover" 
-          src={process.env.NEXT_PUBLIC_API_URL+"/product/getproductimage/" + id} 
+          src={resolvedImage}
           alt={name} 
         />
       </Link>

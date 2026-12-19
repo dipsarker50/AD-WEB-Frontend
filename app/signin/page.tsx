@@ -8,6 +8,7 @@ import { useAuth } from '@/components/AuthProvider';
 import TokenManager from '@/lib/tokenManager';
 
 const loginSchema = z.object({
+  
   email: z.string()
     .min(1, 'Email is required')
     .regex(/^[^\s@]+@[^\s@]+\.(xyz|com)$/, 'Email must be a valid .xyz or .com domain email'),
@@ -15,7 +16,14 @@ const loginSchema = z.object({
   password: z.string()
     .min(1, 'Password is required')
     .regex(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, 'Password must be at least 8 characters long and contain both letters and numbers'),
+
+
 });
+
+
+// Public demo account so visitors can try the app without registering
+const DEMO_EMAIL = 'jonerics206@gmail.com';
+const DEMO_PASSWORD = 'jonerics206';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -157,6 +165,28 @@ export default function LoginPage() {
         className="relative border border-gray-100 space-y-3 max-w-md mx-auto rounded-md bg-white p-6 shadow-xl lg:p-10"
       >
         <h1 className="mb-6 text-xl font-semibold lg:text-2xl">Agent Sign In</h1>
+
+        {/* Demo account for visitors */}
+        <div className="rounded-md border border-green-200 bg-green-50 p-4 text-sm">
+          <p className="font-semibold text-green-800">Try the demo account</p>
+          <p className="mt-1 text-gray-700">
+            Email: <span className="font-mono">{DEMO_EMAIL}</span>
+            <br />
+            Password: <span className="font-mono">{DEMO_PASSWORD}</span>
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setEmail(DEMO_EMAIL);
+              setPassword(DEMO_PASSWORD);
+              setErrors({});
+              setApiError('');
+            }}
+            className="mt-3 rounded-md bg-green-600 px-3 py-1.5 font-semibold text-white hover:bg-green-700 transition-colors"
+          >
+            Fill demo login
+          </button>
+        </div>
 
         {/* General API Error Message */}
         {apiError && (

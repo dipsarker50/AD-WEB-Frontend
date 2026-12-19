@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         hostname: 'ad-web-backend-production.up.railway.app',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'jltfbcyrosgondzdttsk.supabase.co',
+        pathname: '/**',
+      },
     ],
   },
   // Add headers for CORS and security in production
