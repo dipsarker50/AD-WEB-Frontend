@@ -14,12 +14,6 @@ Try the app without registering:
 
 On the [sign-in page](https://ad-web-frontend-kappa.vercel.app/signin), click **Fill demo login**, then **Sign In**.
 
-## Video demo
-
-<!-- Option 1: drag your .mp4 into this README while editing on github.com; GitHub uploads it and inserts a link here. -->
-<!-- Option 2: YouTube (Unlisted). Replace VIDEO_ID twice below. -->
-[![Watch the demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
-
 ## Screenshots
 
 | Landing page | Sign in |
