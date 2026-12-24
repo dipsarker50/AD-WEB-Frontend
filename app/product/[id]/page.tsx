@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProductInterface } from '@/interfaces/Product';
@@ -6,7 +7,7 @@ import axios from 'axios';
 export default async function ProductDetailsPage({ params }: { params: Promise<{ id: string }> }) {
 
   const Product =async ()=>{
-    var response = await axios.get(process.env.NEXT_PUBLIC_API_URL+`/product/productbyid/${(await params).id}`);
+    const apiUrl =  process.env.INTERNAL_API_URL ||  process.env.NEXT_PUBLIC_API_URL;var response = await axios.get(  `${apiUrl}/product/productbyid/${(await params).id}`);
     return response.data;
   };
 

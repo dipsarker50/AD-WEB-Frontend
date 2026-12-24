@@ -1,3 +1,4 @@
+
 import { cookies } from "next/headers";
 import axios from "axios";
 
@@ -32,7 +33,7 @@ export const verifyAuthSSR = async () => {
     console.log("🍪 SSR Auth - Cookie Header:", cookieHeader ? `Found ${allCookies.length} cookies` : 'No cookies');
     
     // Check environment variables
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    const apiUrl =  process.env.INTERNAL_API_URL ||  process.env.NEXT_PUBLIC_API_URL ||  'http://localhost:10000';
     console.log("🌐 SSR Auth - API URL:", apiUrl);
     console.log("🔧 SSR Auth - NODE_ENV:", process.env.NODE_ENV);
     

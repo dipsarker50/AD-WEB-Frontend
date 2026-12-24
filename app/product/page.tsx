@@ -2,7 +2,9 @@ import ProductFilter from '@/components/filter';
 import ProductCard from '@/components/card';
 import { ProductCardData } from '@/interfaces/Product';
 import axios from 'axios';
-import axiosInstance from '@/lib/axios';
+
+// Render this page at request time
+export const dynamic = 'force-dynamic';
 
 export default async function ProductListPage() {
   const filterData = {
@@ -22,18 +24,34 @@ export default async function ProductListPage() {
   let productsData: any = null;
   let error: string | null = null;
 
+  // Use Docker's internal backend address for server-side requests
+  const apiUrl =
+    process.env.INTERNAL_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    'http://localhost:10000';
+
   try {
-    const response = await axiosInstance.get(
-      `/product/allproducts`
+    const response = await axios.get(
+      `${apiUrl}/product/allproducts`,
+      {
+        timeout: 10000,
+      }
     );
+
     productsData = response.data;
+
   } catch (err: any) {
-    error = err.message || 'Failed to load products';
-    console.error('Error fetching products:', err);
+    error = 'Failed to load products. Please try again later.';
+
+    console.error(
+      'Error fetching products:',
+      err.message
+    );
   }
 
-  // Helper functions...
-  const renderProductArray = (products: ProductCardData[]) => (
+  const renderProductArray = (
+    products: ProductCardData[]
+  ) => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {products.map((product) => (
         <ProductCard
@@ -42,7 +60,11 @@ export default async function ProductListPage() {
           cardWidth="max-w-full"
           name={product.name}
           price={product.price}
-          originalPrice={product.discount ? product.price / (1 - product.discount / 100) : undefined}
+          originalPrice={
+            product.discount
+              ? product.price / (1 - product.discount / 100)
+              : undefined
+          }
           imageUrl={product.imageUrl}
           unit={product.unit}
         />
@@ -51,15 +73,24 @@ export default async function ProductListPage() {
   );
 
   const renderProductObject = (data: any) => {
-    const products = data.data || data.products || data.items || [];
-    
-    if (Array.isArray(products) && products.length > 0) {
+    const products =
+      data?.data ||
+      data?.products ||
+      data?.items ||
+      [];
+
+    if (
+      Array.isArray(products) &&
+      products.length > 0
+    ) {
       return renderProductArray(products);
     }
-    
+
     return (
       <div className="text-center py-16">
-        <p className="text-stone-600 text-lg">No products found</p>
+        <p className="text-stone-600 text-lg">
+          No products found
+        </p>
       </div>
     );
   };
@@ -68,8 +99,13 @@ export default async function ProductListPage() {
     return (
       <div className="min-h-screen bg-stone-100 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-2">Error</h2>
-          <p className="text-stone-600">{error}</p>
+          <h2 className="text-2xl font-bold text-red-600 mb-2">
+            Error
+          </h2>
+
+          <p className="text-stone-600">
+            {error}
+          </p>
         </div>
       </div>
     );
@@ -91,16 +127,19 @@ export default async function ProductListPage() {
           </aside>
 
           <main className="flex-1">
-            {Array.isArray(productsData) 
-              ? renderProductArray(productsData) 
+            {Array.isArray(productsData)
+              ? renderProductArray(productsData)
               : renderProductObject(productsData)
             }
 
-            {Array.isArray(productsData) && productsData.length === 0 && (
-              <div className="text-center py-16">
-                <p className="text-stone-600 text-lg">No products found</p>
-              </div>
-            )}
+            {Array.isArray(productsData) &&
+              productsData.length === 0 && (
+                <div className="text-center py-16">
+                  <p className="text-stone-600 text-lg">
+                    No products found
+                  </p>
+                </div>
+              )}
           </main>
         </div>
       </div>
