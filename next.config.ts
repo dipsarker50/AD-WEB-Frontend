@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
 
     remotePatterns: [
       {
+        protocol: "https",
+        hostname: "agrimarket.dipsarker.dev",
+        pathname: "/api/storage/products/**",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
         port: "10000",
